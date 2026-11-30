@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS messages(id INT PRIMARY KEY AUTO_INCREMENT,sender_id 
 CREATE TABLE IF NOT EXISTS notifications(id INT PRIMARY KEY AUTO_INCREMENT,user_id INT NOT NULL,message VARCHAR(255) NOT NULL,is_read BOOLEAN DEFAULT FALSE,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE);
 CREATE TABLE IF NOT EXISTS activity_logs(id INT PRIMARY KEY AUTO_INCREMENT,user_id INT,action VARCHAR(255) NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE SET NULL);
 CREATE TABLE IF NOT EXISTS system_settings(setting_key VARCHAR(80) PRIMARY KEY,setting_value VARCHAR(255));
-INSERT IGNORE INTO users(name,email,password,role,phone) VALUES('System Admin','admin@realestate.com','admin123','ADMIN','9999999999');
-INSERT IGNORE INTO users(name,email,password,role,phone) VALUES('Property Manager','manager@realestate.com','manager123','MANAGER','8888888888');
-INSERT IGNORE INTO users(name,email,password,role,phone) VALUES('Demo Tenant','tenant@realestate.com','tenant123','TENANT','7777777777');
+INSERT IGNORE INTO users(name,email,password,role,phone) VALUES('System Admin','admin@realestate.com','$2a$12$VAtAiIlpiu8vVf/sPJMypey2qPnGFDbECUhwnK0y5JzRyagnmnW1i','ADMIN','9999999999');
+INSERT IGNORE INTO users(name,email,password,role,phone) VALUES('Property Manager','manager@realestate.com','$2a$12$D2uqUZbiKIl2N6RGKiZ7j.B/ryM.cOainSjzaNdQceaHphl6JuGCu','MANAGER','8888888888');
+INSERT IGNORE INTO users(name,email,password,role,phone) VALUES('Demo Tenant','tenant@realestate.com','$2a$12$cvN5Cg/ZJnL7HmZuYlTYUenX5ejGLNtCA/3tack2NvhZwkBo4l5xu','TENANT','7777777777');
 INSERT IGNORE INTO system_settings VALUES('site_name','Online Real Estate Management System');

@@ -4,18 +4,19 @@
 
 ```mermaid
 flowchart LR
-    B[Browser] --> V[JSP views]
-    V --> C[Servlet controllers]
+    B[Browser] --> F[AuthFilter]
+    F --> C[Servlet controllers]
     C --> S[Services]
     S --> D[DAO layer]
     D --> J[JDBC connection]
     J --> M[(MySQL)]
-    C --> F[AuthFilter]
-    D -->|domain objects| S
-    S -->|view data| C
+    C --> V[JSP views]
+    V --> B
 ```
 
-The project follows a servlet/JSP web structure. Servlets handle requests, service classes hold business rules, DAOs run JDBC queries, and model classes represent users and rental data. `AuthFilter` protects authenticated routes. JSP files render the screens under `src/main/webapp/WEB-INF/views`.
+The project follows a servlet/JSP web structure. `AuthFilter` checks authenticated routes, servlets handle requests, services hold business rules, DAOs run JDBC queries, and JSP files render responses under `src/main/webapp/WEB-INF/views`.
+
+New account passwords use BCrypt. Login upgrades the existing local seed passwords to BCrypt after a successful match. User model objects do not carry the stored password or hash. The background `NotificationWorker` persists queued notifications through `NotificationDAO`.
 
 ## Source folders
 

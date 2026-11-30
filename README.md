@@ -8,13 +8,15 @@ A role-based Java web application for managing property listings, rental applica
 - Jakarta Servlet 6 and JSP 3.1
 - Apache Tomcat 10.1
 - MySQL 8 and JDBC
-- jBCrypt utility dependency (password utility tests are included)
+- jBCrypt password hashing for registration and sign-in
 
 ## Roles and features
 
 - **Admin:** manage accounts, review property listings, settings and activity.
 - **Manager:** create property listings, process applications, manage agreements and communicate with tenants.
 - **Tenant:** search approved properties, apply, view agreements and messages, and manage a profile.
+
+The server enforces role checks for admin tools, property submissions and application status changes. Prepared JDBC statements handle user-supplied identifiers and values.
 
 ## Requirements
 
@@ -62,4 +64,8 @@ See [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) for the request flo
 
 ## Review 2
 
-This repository contains the project structure, MySQL schema/JDBC integration, role-based JSP screens and responsive CSS. The Review 2 presentation summarizes that design and includes screenshots from the earlier project evidence deck. Confirm the current app and mobile layout locally before presenting them as freshly verified.
+This repository contains the project structure, MySQL schema/JDBC integration, role-based JSP screens and responsive CSS. New registrations store BCrypt hashes. Existing local demo passwords are upgraded to BCrypt after a successful sign-in.
+
+## Verification
+
+`mvn clean package` builds the WAR and runs 5 unit tests successfully. MySQL and Tomcat were not running during this verification, so test the database connection and the login/property workflow in the team's local environment before the live review.

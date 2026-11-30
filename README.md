@@ -1,22 +1,65 @@
 # Online Real Estate Management System
-B.Tech AI & ML Java Web Project — Manish Rawat
 
-## Stack
-Java 26, Maven, Jakarta Servlet 6, JSP, Tomcat 10.1, MySQL 8, JDBC, BCrypt.
+A role-based Java web application for managing property listings, rental applications, agreements and tenant communication.
 
-## Roles
-ADMIN: user management, approve/reject listings, settings, activity monitoring, reports.
-MANAGER: property CRUD, application status, rental agreements, tenant communication, analytics.
-TENANT: search/filter properties, apply, agreements, profile, notifications, messaging.
+## Technology
 
-## Setup
-1. Create MySQL database by running `database/schema.sql`.
-2. Edit `src/main/java/com/manishrawat/realestate/config/DBConfig.java` if your MySQL password differs.
-3. From this folder run `mvn clean package`.
-4. Copy `target/real-estate-management.war` to Tomcat `webapps`.
-5. Start Tomcat 10.1 and open `/real-estate-management/`.
+- Java 26 and Maven
+- Jakarta Servlet 6 and JSP 3.1
+- Apache Tomcat 10.1
+- MySQL 8 and JDBC
+- jBCrypt utility dependency (password utility tests are included)
 
-Demo logins: admin@realestate.com/admin123, manager@realestate.com/manager123, tenant@realestate.com/tenant123.
+## Roles and features
 
-## Rubric evidence
-OOP: abstract User + subclasses, interface, polymorphism; Collections/Generics: DAO lists and generic repository; Exception Handling: AppException/Global handling; Threads: NotificationWorker with synchronized queue; JDBC: DBConnection/DAO; Web: Servlets/JSP/filter; CRUD, approvals, applications, agreements, messages, notifications, logs, analytics.
+- **Admin:** manage accounts, review property listings, settings and activity.
+- **Manager:** create property listings, process applications, manage agreements and communicate with tenants.
+- **Tenant:** search approved properties, apply, view agreements and messages, and manage a profile.
+
+## Requirements
+
+- JDK 26
+- Maven 3.9+
+- MySQL 8
+- Tomcat 10.1
+
+## Database setup
+
+1. Start MySQL and run [`database/schema.sql`](database/schema.sql) to create the database and tables.
+2. Set the database environment variables in the same environment used to start Tomcat. PowerShell example:
+
+   ```powershell
+   $env:REAL_ESTATE_DB_URL = "jdbc:mysql://localhost:3306/real_estate_db?useSSL=false&serverTimezone=UTC"
+   $env:REAL_ESTATE_DB_USER = "root"
+   $env:REAL_ESTATE_DB_PASSWORD = "your-local-mysql-password"
+   ```
+
+   `REAL_ESTATE_DB_URL` defaults to the local `real_estate_db` URL, `REAL_ESTATE_DB_USER` defaults to `root`, and `REAL_ESTATE_DB_PASSWORD` defaults to an empty string. Set the password for your local MySQL installation. Do not commit real credentials.
+
+## Build and run
+
+1. From the project folder, package the web application:
+
+   ```powershell
+   mvn clean package
+   ```
+
+2. Copy `target/real-estate-management.war` to Tomcat's `webapps` folder.
+3. Start Tomcat in an environment containing the database variables above.
+4. Open `http://localhost:8080/real-estate-management/`.
+
+## Demo accounts
+
+The schema includes demo accounts for local testing. Do not rely on demo accounts in a deployed environment.
+
+## Repository
+
+[GitHub repository](https://github.com/Manish-Rawat-8068/Online-Real-Estate-Management-System-Final)
+
+## Repository structure
+
+See [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) for the request flow and database relationships. Review 2 presentation and evidence notes are in [`docs/REVIEW2.md`](docs/REVIEW2.md).
+
+## Review 2
+
+This repository contains the project structure, MySQL schema/JDBC integration, role-based JSP screens and responsive CSS. The Review 2 presentation summarizes that design and includes screenshots from the earlier project evidence deck. Confirm the current app and mobile layout locally before presenting them as freshly verified.

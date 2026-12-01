@@ -68,4 +68,4 @@ This repository contains the project structure, MySQL schema/JDBC integration, r
 
 ## Verification
 
-`mvn clean package` builds the WAR and runs 5 unit tests successfully. MySQL and Tomcat were not running during this verification, so test the database connection and the login/property workflow in the team's local environment before the live review.
+`mvn clean package` builds the WAR and runs 5 unit tests successfully. The application was also deployed to Tomcat 10.1 with a temporary MySQL 8.0 test database on 30 Nov 2026. Registration, BCrypt password storage, role-based access, listing creation and approval, tenant application, agreement creation, notifications and messaging were exercised. The end-to-end run exposed and fixed a JSP compile conflict and a property `price`/`rent` column mismatch. Use the team's own database settings for the live review.

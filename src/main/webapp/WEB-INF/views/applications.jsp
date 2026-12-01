@@ -36,19 +36,19 @@
         <table class="table">
             <thead><tr><th>Property</th><th>Tenant</th><th>Message</th><th>Status</th><% if ("ADMIN".equals(user.getRole()) || "MANAGER".equals(user.getRole())) { %><th>Update</th><% } %></tr></thead>
             <tbody>
-            <% if (applications != null && !applications.isEmpty()) { for (Application application : applications) { %>
+            <% if (applications != null && !applications.isEmpty()) { for (Application rentalApplication : applications) { %>
                 <tr>
-                    <td><%=Html.escape(application.propertyTitle)%></td>
-                    <td><%=Html.escape(application.tenantName)%></td>
-                    <td><%=Html.escape(application.message)%></td>
-                    <td><span class="badge <%= "APPROVED".equals(application.status) ? "approved" : "PENDING".equals(application.status) ? "pending" : "rejected" %>"><%=Html.escape(application.status)%></span></td>
+                    <td><%=Html.escape(rentalApplication.propertyTitle)%></td>
+                    <td><%=Html.escape(rentalApplication.tenantName)%></td>
+                    <td><%=Html.escape(rentalApplication.message)%></td>
+                    <td><span class="badge <%= "APPROVED".equals(rentalApplication.status) ? "approved" : "PENDING".equals(rentalApplication.status) ? "pending" : "rejected" %>"><%=Html.escape(rentalApplication.status)%></span></td>
                     <% if ("ADMIN".equals(user.getRole()) || "MANAGER".equals(user.getRole())) { %>
                         <td>
                             <form method="post" action="<%=request.getContextPath()%>/application" class="actions">
-                                <input type="hidden" name="id" value="<%=application.id%>">
-                                <select name="status" aria-label="Status for <%=Html.escape(application.propertyTitle)%>">
+                                <input type="hidden" name="id" value="<%=rentalApplication.id%>">
+                                <select name="status" aria-label="Status for <%=Html.escape(rentalApplication.propertyTitle)%>">
                                     <% for (String status : List.of("PENDING", "APPROVED", "REJECTED")) { %>
-                                        <option value="<%=status%>" <%=status.equals(application.status) ? "selected" : ""%>><%=status%></option>
+                                        <option value="<%=status%>" <%=status.equals(rentalApplication.status) ? "selected" : ""%>><%=status%></option>
                                     <% } %>
                                 </select>
                                 <button class="btn" type="submit">Save</button>

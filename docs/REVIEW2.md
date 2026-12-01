@@ -16,6 +16,7 @@ GitHub repository: <https://github.com/Manish-Rawat-8068/Online-Real-Estate-Mana
 - **UI:** JSP screens cover login/registration, dashboards, properties, applications, agreements, messages, notifications and profiles.
 - **Responsive styling:** `src/main/webapp/assets/style.css` includes a `max-width: 700px` breakpoint for navigation, forms and page spacing.
 - **Automated checks:** `mvn clean package` succeeds and runs 5 unit tests.
+- **Integration checks:** deployed the WAR to Tomcat 10.1 against a temporary MySQL 8.0 database; verified schema migration, tenant registration and BCrypt persistence, role-based pages, manager listing creation, admin approval, tenant application, admin status review, agreement creation, notification persistence and messaging. Tenant property-write access was denied with HTTP 403. All exercised pages returned HTTP 200 after the JSP fix.
 
 ## Evidence files
 
@@ -27,10 +28,10 @@ GitHub repository: <https://github.com/Manish-Rawat-8068/Online-Real-Estate-Mana
 
 ## Before submitting
 
-- MySQL and Tomcat were not running during this check. Run the application with the team's MySQL settings and capture a current login plus one complete property/application flow.
+- The local integration run used a temporary test database and test accounts. Run the application with the team's own MySQL settings before the live review.
 - Check the UI at desktop and mobile widths; the current presentation screenshots are from the Review 1 evidence deck.
 - Confirm the exact team contributions with each member in `docs/TEAM_CONTRIBUTIONS.md`.
 - Confirm the GitHub repository is accessible to reviewers and contains the latest commit.
 - Upload the Review 2 presentation and repository link in the submission form before **5 Dec 2026, 12:59 PM**.
 
-The screenshots in the presentation come from the Review 1 evidence deck. Automated unit tests and WAR packaging pass; the live database connection and current mobile viewport still need an on-machine check.
+The screenshots in the presentation come from the Review 1 evidence deck. Automated unit tests, WAR packaging, Tomcat deployment and the database-backed role workflow were verified on 30 Nov 2026. A fresh desktop/mobile screenshot check and confirmation of actual team contributions remain for the team before submission.
